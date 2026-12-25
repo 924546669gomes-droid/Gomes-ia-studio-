@@ -1,6 +1,13 @@
-GOMES AI STUDIO — correção de navegação e interações
+GOMES AI STUDIO — edição gratuita inicial
 
-Substitui o index.html existente no repositório GitHub por este ficheiro.
-Mantém o nome index.html e coloca-o na raiz do repositório.
-Depois faz Commit changes e atualiza o site no navegador.
-Esta versão corrige um erro JavaScript que impedia os botões e separadores de funcionar.
+Publicação:
+1. Extrai este ZIP.
+2. No repositório Gomes-ia-studio-, escolhe Add file > Upload files.
+3. Envia o index.html para a raiz do repositório.
+4. Faz Commit changes e aguarda a atualização do GitHub Pages.
+
+Esta edição oferece uma interface móvel simples para preparar descrições e abrir demonstrações públicas gratuitas:
+- Música: Hugging Face MusicGen.
+- Vídeo: demonstração pública LTX-2.5.
+
+Nota: a geração é realizada nos serviços externos, não dentro do GitHub Pages. Os serviços gratuitos têm filas, limites e podem ficar indisponíveis. Esta versão não guarda criações no servidor nem promete geração ilimitada.
