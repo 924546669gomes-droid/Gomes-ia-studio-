@@ -82,13 +82,28 @@ const configs={
  music:{title:'Criar música',styles:['Afrobeat','Kuduro','Gospel','Hip-hop / Rap','R&B','Pop','Kizomba','Instrumental'],extras:['Inspirador','Festa','Calmo','Épico','Melancólico'],placeholder:'Indica o tema, género, ritmo e instrumentos...'},
  voice:{title:'Criar narração',styles:['Masculina','Feminina','Jovem','Profissional','Narrador'],extras:['Português','Português de Angola','English','Français'],placeholder:'Escreve o texto que pretendes narrar...'}
 };
-let ideas=JSON.parse(localStorage.getItem('gomesStudioIdeas')||'[]'),kind='video';
+let ideas=[]; try { ideas=JSON.parse(localStorage.getItem('gomesStudioIdeas')||'[]'); if(!Array.isArray(ideas)) ideas=[]; } catch(e) { ideas=[]; } let kind='video';
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='library')renderLibrary();if(id==='home')renderHome();window.scrollTo({top:0,behavior:'smooth'})}
 function openCreate(type,prefill=''){kind=type;const c=configs[type];document.getElementById('createTitle').textContent=c.title;document.getElementById('createPrompt').placeholder=c.placeholder;document.getElementById('createPrompt').value=prefill;document.getElementById('style').innerHTML=c.styles.map(x=>`<option>${x}</option>`).join('');document.getElementById('extra').innerHTML=c.extras.map(x=>`<option>${x}</option>`).join('');document.getElementById('createResult').classList.remove('show');showPage('create')}
 function startFromHome(){let p=document.getElementById('homePrompt').value.trim();if(!p){openCreate('video');return}openCreate('video',p)}
 function useExplore(type,text){openCreate(type,text)}
-function prepareIdea(){let text=document.getElementById('createPrompt').value.trim();if(!text){alert('Escreve primeiro a tua ideia.');return}let idea={id:Date.now(),type:configs[kind].title,text,style:document.getElementById('style').value,extra:document.getElementById('extra').value,date:new Date().toLocaleString('pt-PT')};ideas.unshift(idea);save();let box=document.getElementById('createResult');box.classList.add('show');box.innerHTML='<b>✓ Ideia guardada na tua biblioteca.</b><p>'+esc(text)+'</p><span class="muted">'+esc(idea.style)+' · '+esc(idea.extra)+'</span><p><button class="smallbtn" onclick="copyText('+JSON.stringify(text).replace(/</g,'\\u003c')+')">Copiar descrição</button> <button class="smallbtn" onclick="showPage(\'library\')">Ver biblioteca</button></p>'}
-function save(){localStorage.setItem('gomesStudioIdeas',JSON.stringify(ideas));renderHome()}
+function prepareIdea(){
+ let text=document.getElementById('createPrompt').value.trim();
+ if(!text){alert('Escreve primeiro a tua ideia.');return;}
+ let idea={id:Date.now(),type:configs[kind].title,text,style:document.getElementById('style').value,extra:document.getElementById('extra').value,date:new Date().toLocaleString('pt-PT')};
+ ideas.unshift(idea); save();
+ let box=document.getElementById('createResult');
+ box.classList.add('show');
+ box.replaceChildren();
+ const heading=document.createElement('b'); heading.textContent='✓ Ideia guardada na tua biblioteca.'; box.appendChild(heading);
+ const para=document.createElement('p'); para.textContent=text; box.appendChild(para);
+ const meta=document.createElement('span'); meta.className='muted'; meta.textContent=idea.style+' · '+idea.extra; box.appendChild(meta);
+ const actions=document.createElement('p');
+ const copy=document.createElement('button'); copy.className='smallbtn'; copy.textContent='Copiar descrição'; copy.addEventListener('click',()=>copyText(text));
+ const library=document.createElement('button'); library.className='smallbtn'; library.textContent='Ver biblioteca'; library.addEventListener('click',()=>showPage('library'));
+ actions.append(copy,library); box.appendChild(actions);
+}
+function save(){try{localStorage.setItem('gomesStudioIdeas',JSON.stringify(ideas));}catch(e){alert('Não foi possível guardar no armazenamento deste navegador.');}renderHome()}
 function renderHome(){let box=document.getElementById('homeFeed');if(!box)return;box.innerHTML=ideas.length?ideas.slice(0,4).map(card).join(''):'<div class="empty">Ainda não guardaste nenhuma ideia.<br>As tuas criações vão aparecer aqui.</div>'}
 function card(x){return `<article class="feed-card"><div class="feed-top"><div class="avatar">${x.type.includes('música')?'♫':x.type.includes('voz')?'🎙':'✦'}</div><div><strong>${esc(x.type)}</strong><small>${esc(x.date)}</small></div><span class="feed-icon">•••</span></div><p>${esc(x.text)}</p><div class="feed-actions"><button class="smallbtn" onclick="copyText(${JSON.stringify(x.text).replace(/</g,'\\u003c')})">↗ Copiar</button><button class="smallbtn" onclick="deleteIdea(${x.id})">Apagar</button></div></article>`}
 function renderLibrary(){let box=document.getElementById('libraryList');if(!box)return;let q=(document.getElementById('searchLibrary').value||'').toLowerCase();let list=ideas.filter(x=>(x.text+x.type+x.style).toLowerCase().includes(q));box.innerHTML=list.length?list.map(card).join(''):'<div class="empty">Não há ideias guardadas com esta pesquisa.</div>'}
