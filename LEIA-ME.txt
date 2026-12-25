@@ -1,0 +1,16 @@
+GOMES AI STUDIO — interface simplificada estilo rede social
+
+Instalação:
+1. Extrai o ZIP.
+2. Abre a pasta GOMES_AI_STUDIO.
+3. Abre index.html no navegador do telemóvel ou computador.
+
+O que mudou:
+- Ecrã inicial mais limpo, com uma única caixa para começar uma ideia.
+- Atalhos pequenos para Vídeo, Música e Voz IA.
+- Criações recentes aparecem num feed simples.
+- Navegação inferior inspirada em aplicações sociais.
+- Explorar, Criar, Biblioteca e Assistente ficam em separadores próprios.
+- Interface adaptada a telemóveis.
+
+Nota: continua a ser um protótipo. Guarda ideias no próprio navegador, mas não gera ficheiros finais de vídeo, música ou áudio sem integração com serviços de IA.

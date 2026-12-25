@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101114">
+<title>GOMES AI STUDIO</title>
+<style>
+:root{--bg:#101114;--surface:#191b20;--surface2:#22252c;--line:#30343d;--text:#f5f6f8;--muted:#9da3ae;--accent:#8b7cff;--accent2:#55d6c2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.topbar{height:62px;position:sticky;top:0;z-index:20;background:#101114ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(16px,calc((100vw - 900px)/2))}
+.logo{font-size:16px;font-weight:950;letter-spacing:.04em}.logo b{color:var(--accent)}.top-actions{display:flex;gap:9px;align-items:center}.iconbtn{width:38px;height:38px;border:1px solid var(--line);background:var(--surface);border-radius:50%;color:white;font-size:17px}
+main{width:min(100% - 28px,650px);margin:24px auto 100px}.welcome{margin:24px 0 20px}.eyebrow{color:var(--accent2);font-size:10px;letter-spacing:.18em;font-weight:850}.welcome h1{font-size:clamp(26px,5vw,36px);line-height:1.1;margin:7px 0}.welcome p{color:var(--muted);margin:7px 0}
+.composer{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:17px;margin:18px 0}.composer-head{display:flex;align-items:center;gap:11px}.avatar{width:39px;height:39px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#7d70ff,#44cbb8);font-weight:900;color:#101114}.composer-title{font-weight:800}.composer-sub{font-size:12px;color:var(--muted)}.promptbox{width:100%;margin:15px 0 12px;min-height:75px;resize:vertical;background:#111318;border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--text);outline:none}.promptbox:focus,input:focus,textarea:focus,select:focus{border-color:var(--accent)}.quick-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.quick{border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:12px;padding:11px 7px;font-weight:750;font-size:12px}.quick span{display:block;font-size:20px;margin-bottom:3px}.quick:hover,.navbtn:hover{border-color:var(--accent)}
+.primary{background:var(--accent);border:0;color:white;border-radius:11px;padding:11px 16px;font-weight:850}.primary.full{width:100%}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:26px 0 12px}.section-title h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:12px}
+.feed-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0}.feed-top{display:flex;align-items:center;gap:10px}.feed-top strong{font-size:13px}.feed-top small{display:block;color:var(--muted);font-size:11px}.feed-icon{margin-left:auto;font-size:20px}.feed-card p{color:#d9dce3;margin:13px 0;white-space:pre-wrap;overflow-wrap:anywhere}.feed-actions{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:11px}.smallbtn{background:transparent;border:0;color:var(--muted);padding:4px 8px;font-size:12px}.smallbtn:hover{color:white}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#15171bee;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:0}.navbtn{width:min(20%,112px);border:0;background:transparent;color:var(--muted);padding:5px 2px;border-radius:10px;font-size:10px;font-weight:700}.navbtn .ico{display:block;font-size:20px;line-height:1.3;margin-bottom:2px}.navbtn.active{color:white}.navbtn.active .ico{color:var(--accent)}
+.page{display:none}.page.active{display:block}.panel{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:18px;margin-top:15px}.panel h2{margin:0 0 4px;font-size:21px}.fieldlabel{display:block;margin:15px 0 6px;font-size:13px;font-weight:750}.field,select,textarea{width:100%;background:#111318;border:1px solid var(--line);border-radius:11px;padding:12px;color:white;outline:none}.fieldarea{min-height:130px;resize:vertical}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px}.result{display:none;background:#20242d;border:1px solid #484263;border-radius:13px;padding:15px;margin-top:14px}.result.show{display:block}.result p{white-space:pre-wrap;overflow-wrap:anywhere}.tag{font-size:10px;color:var(--accent2);font-weight:850;letter-spacing:.12em}.empty{padding:30px 15px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}.item{padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:13px;margin:10px 0}.item p{white-space:pre-wrap;overflow-wrap:anywhere}.itemhead{display:flex;justify-content:space-between;gap:10px}.itemhead small{color:var(--muted)}.chatlog{background:#111318;border:1px solid var(--line);border-radius:13px;padding:12px;min-height:170px;max-height:330px;overflow:auto}.bubble{padding:10px 12px;border-radius:12px;margin:7px 0;max-width:90%;white-space:pre-wrap}.bubble.user{background:#38315d;margin-left:auto}.bubble.bot{background:#242831}.chatrow{display:flex;gap:8px;margin-top:10px}.chatrow input{flex:1;min-width:0}.notice{margin:25px 0;color:var(--muted);font-size:11px;text-align:center}
+@media(min-width:760px){main{margin-top:34px}.bottomnav{width:460px;left:50%;transform:translateX(-50%);border:1px solid var(--line);border-bottom:0;border-radius:17px 17px 0 0}}
+@media(max-width:420px){main{width:calc(100% - 22px);margin-top:15px}.quick{font-size:11px}.twocol{grid-template-columns:1fr}.composer{padding:14px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="logo">GOMES <b>AI</b> STUDIO</div><div class="top-actions"><button class="iconbtn" aria-label="Notificações" onclick="alert('Ainda não tens notificações.')">♧</button><button class="iconbtn" aria-label="Perfil" onclick="showPage('profile')">●</button></div></header>
+<main>
+<section id="home" class="page active">
+ <div class="welcome"><div class="eyebrow">BEM-VINDO AO TEU ESTÚDIO</div><h1>O que vamos criar hoje?</h1><p>Transforma uma ideia num novo projeto.</p></div>
+ <div class="composer">
+  <div class="composer-head"><div class="avatar">G</div><div><div class="composer-title">Partilha a tua ideia</div><div class="composer-sub">Começa com uma frase simples</div></div></div>
+  <textarea id="homePrompt" class="promptbox" maxlength="3000" placeholder="Tenho uma ideia para..."></textarea>
+  <div class="quick-actions">
+   <button class="quick" onclick="openCreate('video')"><span>🎬</span>Vídeo</button>
+   <button class="quick" onclick="openCreate('music')"><span>♫</span>Música</button>
+   <button class="quick" onclick="openCreate('voice')"><span>🎙</span>Voz IA</button>
+  </div>
+  <button class="primary full" style="margin-top:12px" onclick="startFromHome()">Continuar com a minha ideia</button>
+ </div>
+ <div class="section-title"><h2>As tuas criações</h2><button class="smallbtn" onclick="showPage('library')">Ver tudo →</button></div>
+ <div id="homeFeed"></div>
+ <p class="notice">As ideias ficam guardadas neste dispositivo. A geração real de conteúdos requer ligação a serviços de IA.</p>
+</section>
+<section id="create" class="page">
+ <div class="section-title"><h2 id="createTitle">Criar</h2><span class="tag">NOVO PROJETO</span></div>
+ <div class="panel">
+  <label class="fieldlabel" for="createPrompt">Descreve o que pretendes</label><textarea id="createPrompt" class="fieldarea" maxlength="3000" placeholder="Descreve a tua ideia..."></textarea>
+  <div class="twocol"><div><label class="fieldlabel" for="style">Estilo</label><select id="style"></select></div><div><label class="fieldlabel" for="extra">Formato / ambiente</label><select id="extra"></select></div></div>
+  <button class="primary full" style="margin-top:17px" onclick="prepareIdea()">Guardar ideia</button>
+  <div id="createResult" class="result"></div>
+ </div>
+</section>
+<section id="explore" class="page">
+ <div class="welcome"><div class="eyebrow">DESCOBRIR</div><h1>Inspiração para criar</h1><p>Escolhe um ponto de partida para a tua próxima ideia.</p></div>
+ <div class="feed-card"><div class="feed-top"><div class="avatar">🎬</div><div><strong>Vídeo de apresentação</strong><small>Conta uma história em poucas cenas.</small></div></div><p>Apresenta uma ideia, um projeto ou uma iniciativa da tua comunidade.</p><button class="primary" onclick="useExplore('video','Um vídeo de apresentação de um projeto comunitário, com introdução, objetivo e convite à participação.')">Usar esta ideia</button></div>
+ <div class="feed-card"><div class="feed-top"><div class="avatar">♫</div><div><strong>Música inspiradora</strong><small>Cria a partir de uma emoção ou tema.</small></div></div><p>Uma música sobre aprendizagem, criatividade e acreditar nas próprias capacidades.</p><button class="primary" onclick="useExplore('music','Uma música inspiradora sobre aprendizagem, criatividade e acreditar nas próprias capacidades.')">Usar esta ideia</button></div>
+ <div class="feed-card"><div class="feed-top"><div class="avatar">🎙</div><div><strong>Narração profissional</strong><small>Prepara uma mensagem clara.</small></div></div><p>Uma apresentação curta para divulgar um projeto ou serviço.</p><button class="primary" onclick="useExplore('voice','Prepara uma narração profissional para apresentar e divulgar um projeto.')">Usar esta ideia</button></div>
+</section>
+<section id="library" class="page">
+ <div class="welcome"><div class="eyebrow">O TEU ESPAÇO</div><h1>Biblioteca</h1><p>As ideias que guardaste.</p></div>
+ <input id="searchLibrary" class="field" placeholder="Pesquisar ideias..." oninput="renderLibrary()"><div id="libraryList"></div>
+ <button class="primary" onclick="exportIdeas()" style="margin-top:12px">Exportar biblioteca</button>
+</section>
+<section id="profile" class="page">
+ <div class="welcome"><div class="eyebrow">CONTA</div><h1>O teu perfil</h1><p>Personaliza a tua experiência no estúdio.</p></div>
+ <div class="panel"><div class="composer-head"><div class="avatar" style="width:54px;height:54px">G</div><div><b>Utilizador GOMES</b><div class="muted">Criador no GOMES AI STUDIO</div></div></div><div class="section-title"><h2>Sobre esta versão</h2></div><p class="muted">Protótipo para organizar ideias de vídeo, música e narração. Ainda não cria ficheiros finais de áudio ou vídeo.</p><button class="primary" onclick="showPage('home')">Voltar ao início</button></div>
+</section>
+<section id="assistant" class="page">
+ <div class="welcome"><div class="eyebrow">APOIO CRIATIVO</div><h1>Assistente Gomes</h1><p>Organiza a tua ideia em passos simples.</p></div>
+ <div class="chatlog" id="chatlog"><div class="bubble bot">Olá! Conta-me o que queres desenvolver.</div></div><div class="chatrow"><input id="chatInput" class="field" placeholder="Escreve uma mensagem..."><button class="primary" onclick="sendChat()">Enviar</button></div>
+</section>
+</main>
+<nav class="bottomnav">
+ <button class="navbtn active" data-page="home" onclick="showPage('home')"><span class="ico">⌂</span>Início</button>
+ <button class="navbtn" data-page="explore" onclick="showPage('explore')"><span class="ico">⌕</span>Explorar</button>
+ <button class="navbtn" data-page="create" onclick="openCreate('video')"><span class="ico">＋</span>Criar</button>
+ <button class="navbtn" data-page="library" onclick="showPage('library')"><span class="ico">▤</span>Biblioteca</button>
+ <button class="navbtn" data-page="assistant" onclick="showPage('assistant')"><span class="ico">✧</span>Assistente</button>
+</nav>
+<script>
+const configs={
+ video:{title:'Criar vídeo',styles:['Cinematográfico','Realista','Animação 3D','Documentário','Publicidade'],extras:['15 segundos','30 segundos','1 minuto','3 minutos'],placeholder:'Descreve as cenas, o ambiente e o que acontece...'},
+ music:{title:'Criar música',styles:['Afrobeat','Kuduro','Gospel','Hip-hop / Rap','R&B','Pop','Kizomba','Instrumental'],extras:['Inspirador','Festa','Calmo','Épico','Melancólico'],placeholder:'Indica o tema, género, ritmo e instrumentos...'},
+ voice:{title:'Criar narração',styles:['Masculina','Feminina','Jovem','Profissional','Narrador'],extras:['Português','Português de Angola','English','Français'],placeholder:'Escreve o texto que pretendes narrar...'}
+};
+let ideas=JSON.parse(localStorage.getItem('gomesStudioIdeas')||'[]'),kind='video';
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='library')renderLibrary();if(id==='home')renderHome();window.scrollTo({top:0,behavior:'smooth'})}
+function openCreate(type,prefill=''){kind=type;const c=configs[type];document.getElementById('createTitle').textContent=c.title;document.getElementById('createPrompt').placeholder=c.placeholder;document.getElementById('createPrompt').value=prefill;document.getElementById('style').innerHTML=c.styles.map(x=>`<option>${x}</option>`).join('');document.getElementById('extra').innerHTML=c.extras.map(x=>`<option>${x}</option>`).join('');document.getElementById('createResult').classList.remove('show');showPage('create')}
+function startFromHome(){let p=document.getElementById('homePrompt').value.trim();if(!p){openCreate('video');return}openCreate('video',p)}
+function useExplore(type,text){openCreate(type,text)}
+function prepareIdea(){let text=document.getElementById('createPrompt').value.trim();if(!text){alert('Escreve primeiro a tua ideia.');return}let idea={id:Date.now(),type:configs[kind].title,text,style:document.getElementById('style').value,extra:document.getElementById('extra').value,date:new Date().toLocaleString('pt-PT')};ideas.unshift(idea);save();let box=document.getElementById('createResult');box.classList.add('show');box.innerHTML='<b>✓ Ideia guardada na tua biblioteca.</b><p>'+esc(text)+'</p><span class="muted">'+esc(idea.style)+' · '+esc(idea.extra)+'</span><p><button class="smallbtn" onclick="copyText('+JSON.stringify(text).replace(/</g,'\\u003c')+')">Copiar descrição</button> <button class="smallbtn" onclick="showPage(\\'library\\')">Ver biblioteca</button></p>'}
+function save(){localStorage.setItem('gomesStudioIdeas',JSON.stringify(ideas));renderHome()}
+function renderHome(){let box=document.getElementById('homeFeed');if(!box)return;box.innerHTML=ideas.length?ideas.slice(0,4).map(card).join(''):'<div class="empty">Ainda não guardaste nenhuma ideia.<br>As tuas criações vão aparecer aqui.</div>'}
+function card(x){return `<article class="feed-card"><div class="feed-top"><div class="avatar">${x.type.includes('música')?'♫':x.type.includes('voz')?'🎙':'✦'}</div><div><strong>${esc(x.type)}</strong><small>${esc(x.date)}</small></div><span class="feed-icon">•••</span></div><p>${esc(x.text)}</p><div class="feed-actions"><button class="smallbtn" onclick="copyText(${JSON.stringify(x.text).replace(/</g,'\\u003c')})">↗ Copiar</button><button class="smallbtn" onclick="deleteIdea(${x.id})">Apagar</button></div></article>`}
+function renderLibrary(){let box=document.getElementById('libraryList');if(!box)return;let q=(document.getElementById('searchLibrary').value||'').toLowerCase();let list=ideas.filter(x=>(x.text+x.type+x.style).toLowerCase().includes(q));box.innerHTML=list.length?list.map(card).join(''):'<div class="empty">Não há ideias guardadas com esta pesquisa.</div>'}
+function deleteIdea(id){if(!confirm('Apagar esta ideia?'))return;ideas=ideas.filter(x=>x.id!==id);save();renderLibrary()}
+function exportIdeas(){let blob=new Blob([JSON.stringify(ideas,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='biblioteca-gomes-ai.json';a.click();URL.revokeObjectURL(url)}
+async function copyText(t){try{await navigator.clipboard.writeText(t);alert('Copiado!')}catch(e){alert('Copia manualmente o texto selecionado.')}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function sendChat(){let input=document.getElementById('chatInput'),log=document.getElementById('chatlog'),q=input.value.trim();if(!q)return;let answer='Boa ideia! Define o objetivo, o público a quem se destina e a mensagem principal. Depois organiza o conteúdo em passos simples.';if(/vídeo|video/i.test(q))answer='Para o vídeo, organiza a ideia em: abertura, cenas principais e mensagem final.';else if(/música|musica/i.test(q))answer='Para a música, escolhe o tema, género, emoção, idioma e estrutura: verso e refrão.';log.innerHTML+=`<div class="bubble user">${esc(q)}</div><div class="bubble bot">${answer}</div>`;input.value='';log.scrollTop=log.scrollHeight}
+renderHome();
+</script>
+</body></html>
